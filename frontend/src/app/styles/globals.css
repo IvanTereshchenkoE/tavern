@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Press Start 2P", "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-stone-bg: var(--bg-canvas);
+  --color-oak-header: var(--bg-oak);
+  --color-parchment: var(--bg-card);
+  --color-parchment-elevated: var(--bg-surface);
+  --color-parchment-well: var(--bg-well);
+  --color-brass: var(--accent-brass);
+  --color-brass-light: var(--border-brass-light);
+  --color-brass-dark: var(--border-brass-dark);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-rpg-health: var(--success-accent);
+  --color-rpg-fire: var(--danger-accent);
+  --color-rpg-magic: var(--magic-accent);
+  --color-rpg-gear: var(--gear-accent);
+}
+
+:root {
+  /* Типографика */
+  --font-display: "Press Start 2P", "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Поверхности */
+  --bg-canvas: #181415;
+  --bg-canvas-top: #1d1817;
+  --bg-canvas-bottom: #141112;
+  --bg-grid-line: rgba(200, 148, 56, 0.04);
+  --bg-oak: #241e1d;
+  --bg-oak-hover: #312826;
+  --bg-oak-ghost-hover: #332a28;
+  --bg-frame: #141215;
+  --bg-card: #f4ebd9;
+  --bg-surface: #efe2c8;
+  --bg-surface-hover: #f7edd9;
+  --bg-well: #faf4e8;
+  --bg-well-focus: #fffdf8;
+  --bg-slot-active: #fff7e4;
+  --bg-slot-locked: #e5dac5;
+  --bg-input-disabled: #e8dcc5;
+  --bg-input-invalid: #fff5f4;
+  --bg-tooltip: #1c1614;
+
+  /* Рамки */
+  --border-dark: #120e0e;
+  --border-wood: #3b2e26;
+  --border-wood-mid: #4b3a2c;
+  --border-brass: #c89438;
+  --border-brass-light: #e3b857;
+  --border-brass-dark: #7c5618;
+  --border-brass-deep: #3b2810;
+  --border-brass-deep-hover: #241808;
+  --border-parchment: #c7b391;
+  --border-muted: #bfa982;
+  --border-muted-strong: #9f8b69;
+  --border-inset-dark: #0a0809;
+  --border-inset-brass-dark: #5c3e12;
+  --border-danger-deep: #4a1010;
+  --border-highlight: rgba(255, 253, 246, 0.85);
+  --border-highlight-soft: rgba(255, 253, 246, 0.75);
+  --border-highlight-pure: rgba(255, 255, 255, 0.8);
+  --border-brass-tint: rgba(200, 148, 56, 0.6);
+  --border-brass-subtle: rgba(124, 86, 24, 0.5);
+  --border-brass-inset-soft: rgba(227, 184, 87, 0.32);
+  --border-brass-shadow-soft: rgba(124, 86, 24, 0.18);
+  --border-brass-shadow-btn: rgba(124, 86, 24, 0.2);
+  --border-danger-highlight: rgba(255, 190, 180, 0.3);
+
+  /* Тени */
+  --shadow-hard: #0e0b0c;
+  --shadow-crest: #0b090a;
+  --shadow-wood: #3b2e26;
+  --shadow-portrait: #2b211c;
+  --shadow-brass: #7c5618;
+  --shadow-brass-deep: #3b2810;
+  --shadow-danger: #4a1010;
+  --shadow-inset-input: rgba(59, 46, 38, 0.16);
+  --shadow-inset-select: rgba(59, 46, 38, 0.14);
+  --shadow-alert-base: rgba(14, 11, 12, 0.35);
+  --shadow-alert-danger: rgba(117, 25, 25, 0.28);
+  --shadow-alert-warning: rgba(107, 60, 9, 0.28);
+  --shadow-alert-success: rgba(21, 82, 48, 0.25);
+  --shadow-alert-info: rgba(36, 61, 107, 0.25);
+
+  /* Текст */
+  --text-primary: #1d1715;
+  --text-label: #3d312a;
+  --text-secondary: #564a42;
+  --text-placeholder: #86776a;
+  --text-on-dark: #f4ebd9;
+  --text-on-dark-hover: #fff9ec;
+  --text-on-dark-muted: #d6c29f;
+  --text-gold: #f7d87c;
+  --text-brass-dark: #7c5618;
+  --text-brass-badge: #5e3f0e;
+  --text-on-danger: #faf4e8;
+
+  /* Акценты: латунь, предупреждение, опасность, успех, магия, классы */
+  --accent-brass: #c89438;
+  --accent-brass-hover: #d7a445;
+  --accent-brass-light: #e8c670;
+  --accent-brass-shade: #91661b;
+  --accent-brass-soft: rgba(232, 198, 112, 0.35);
+
+  --warning-accent: #f0b429;
+  --warning-bg: #f9edd3;
+  --warning-text: #6b3c09;
+  --warning-border: #b8761c;
+
+  --danger-accent: #a62626;
+  --danger-hover: #b92e2e;
+  --danger-bg: #f9e0dc;
+  --danger-text: #751919;
+
+  --success-accent: #1f6b40;
+  --success-accent-border: rgba(31, 107, 64, 0.6);
+  --success-bg: #dceee2;
+  --success-text: #155230;
+
+  --magic-accent: #38558c;
+  --magic-accent-border: rgba(56, 85, 140, 0.6);
+  --magic-bg: #dee6f5;
+  --magic-info-bg: #e6ecf7;
+  --magic-text: #243d6b;
+
+  --gear-accent: #6b5539;
+  --gear-accent-border: rgba(107, 85, 57, 0.6);
+  --gear-bg: #ebe0cc;
+  --gear-text: #544028;
+
+  --fighter-accent: #8c3b2b;
+  --fighter-accent-border: rgba(140, 59, 43, 0.6);
+  --fighter-bg: #f2dfd6;
+  --fighter-text: #7a291a;
+
+  --rogue-accent: #2f5d47;
+  --rogue-accent-border: rgba(47, 93, 71, 0.6);
+  --rogue-bg: #dfede5;
+  --rogue-text: #1c4a35;
+
+  --optimistic-ring-strong: rgba(227, 184, 87, 0.45);
+  --optimistic-ring-soft: rgba(200, 148, 56, 0.15);
+
+  /* Тайминги и кривые анимаций (Emil Kowalski: ease-out, <= 220ms) */
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-press: 70ms;
+  --duration-fast: 90ms;
+  --duration-avatar: 100ms;
+  --duration-control: 120ms;
+  --duration-ui: 140ms;
+  --duration-swap: 160ms;
+  --duration-enter: 180ms;
+  --duration-flash: 220ms;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    /* Деликатная каменная пиксельная сетка 90-х таверны (0 фиолетовых блобов) */
+    background-image:
+      linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px),
+      linear-gradient(
+        180deg,
+        var(--bg-canvas-top) 0%,
+        var(--bg-canvas) 320px,
+        var(--bg-canvas-bottom) 100%
+      );
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+}
+
+/* Пиксельная рендеринг-четкость спрайтов */
+.pixel-sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Глубокая латунная рамка герба в шапке */
+.pixel-crest-frame {
+  padding: 3px;
+  background-color: var(--bg-frame);
+  border: 2px solid var(--border-brass);
+  box-shadow:
+    inset 2px 2px 0 var(--border-inset-dark),
+    inset -2px -2px 0 var(--border-inset-brass-dark),
+    3px 3px 0 var(--shadow-crest);
+}
+
+/* RPG-рамка портрета героя (в духе Eye of the Beholder / Lands of Lore) */
+.rpg-portrait-frame {
+  position: relative;
+  padding: 4px;
+  background-color: var(--bg-frame);
+  border: 2px solid var(--border-brass-dark);
+  box-shadow:
+    inset 2px 2px 0 var(--border-inset-dark),
+    inset -2px -2px 0 var(--border-brass),
+    3px 3px 0 var(--shadow-portrait);
+}
+
+/* Нативный select с кастомным пиксельным шевроном */
+.rpg-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Crect x='2' y='4' width='8' height='2' fill='%233b2e26'/%3E%3Crect x='4' y='6' width='4' height='2' fill='%233b2e26'/%3E%3Crect x='5' y='8' width='2' height='2' fill='%233b2e26'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 12px;
+  padding-right: 36px;
+}
+
+/* Уголковые латунные маркеры выбранного слота инвентаря */
+.inventory-slot-active {
+  position: relative;
+}
+
+.inventory-slot-active::before,
+.inventory-slot-active::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.inventory-slot-active::before {
+  top: 4px;
+  left: 4px;
+  border-top: 2px solid var(--border-brass-dark);
+  border-left: 2px solid var(--border-brass-dark);
+}
+
+.inventory-slot-active::after {
+  right: 4px;
+  bottom: 4px;
+  border-right: 2px solid var(--border-brass-dark);
+  border-bottom: 2px solid var(--border-brass-dark);
+}
+
+/* Пиксельный хвостик-указатель тултипа */
+.rpg-tooltip-arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  margin-left: -5px;
+  background-color: var(--bg-tooltip);
+  border-right: 2px solid var(--border-brass);
+  border-bottom: 2px solid var(--border-brass);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* Анимации (строго Emil Kowalski: ease-out, <= 220ms) */
+@keyframes rpg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rpg-portrait-swap {
+  from {
+    opacity: 0.2;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rpg-gold-flash {
+  0% {
+    background-color: var(--text-gold);
+    box-shadow: inset 0 0 0 2px var(--border-brass);
+  }
+  100% {
+    background-color: var(--bg-oak);
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+@keyframes rpg-optimistic-pulse {
+  0%,
+  100% {
+    border-color: var(--border-brass-light);
+    box-shadow: inset 0 0 0 1px var(--optimistic-ring-strong);
+  }
+  50% {
+    border-color: var(--border-brass);
+    box-shadow: inset 0 0 0 1px var(--optimistic-ring-soft);
+  }
+}
+
+.rpg-enter {
+  animation: rpg-enter var(--duration-enter) var(--ease-snappy) both;
+}
+
+.rpg-portrait-swap {
+  animation: rpg-portrait-swap var(--duration-swap) var(--ease-snappy) both;
+}
+
+.rpg-gold-flash {
+  animation: rpg-gold-flash var(--duration-flash) var(--ease-snappy) both;
+}
+
+.rpg-optimistic-pending {
+  animation: rpg-optimistic-pulse 900ms ease-in-out infinite;
+}
+
+/* Полная поддержка prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

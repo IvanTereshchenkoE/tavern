@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/tavern}
+    username: ${SPRING_DATASOURCE_USERNAME:tavern}
+    password: ${SPRING_DATASOURCE_PASSWORD:tavern}
+  flyway:
+    enabled: true
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+server:
+  port: ${SERVER_PORT:8080}
