@@ -10,7 +10,6 @@ import {
   Button,
   Card,
   CardContent,
-  CardHeader,
   CardTitle,
   Input,
   Label,
@@ -81,36 +80,53 @@ export const LootForm = memo(function LootForm({
 
   return (
     <Card aria-labelledby="loot-heading" aria-busy={submitting}>
-      <CardHeader>
-        <CardTitle id="loot-heading">Приём лута</CardTitle>
-      </CardHeader>
+      <CardContent className="py-3.5 px-4">
+        <form className="space-y-2.5" onSubmit={handleSubmit} noValidate>
+          <div className="grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+            <CardTitle id="loot-heading" className="shrink-0">
+              Приём лута
+            </CardTitle>
 
-      <CardContent>
-        <form className="space-y-4" onSubmit={handleSubmit} noValidate>
-          <div className="space-y-1.5">
-            <Label htmlFor="loot-gold">Золото за лут</Label>
-            <Input
-              id="loot-gold"
-              type="text"
-              inputMode="numeric"
-              autoComplete="off"
-              placeholder="Например, 25"
-              value={goldInput}
-              disabled={isDisabled || submitting}
-              aria-invalid={validationError !== null}
-              aria-describedby={validationError ? 'loot-gold-error' : undefined}
-              onChange={(event) => setGoldInput(event.target.value)}
-              onBlur={() => setTouched(true)}
-            />
-            {validationError ? (
-              <p
-                id="loot-gold-error"
-                className="text-xs font-semibold text-[var(--danger-accent)]"
-              >
-                {validationError}
-              </p>
-            ) : null}
+            <div className="min-w-0">
+              <Label htmlFor="loot-gold" className="sr-only">
+                Золото за лут
+              </Label>
+              <Input
+                id="loot-gold"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                placeholder="Например, 25"
+                value={goldInput}
+                disabled={isDisabled || submitting}
+                aria-invalid={validationError !== null}
+                aria-describedby={
+                  validationError ? 'loot-gold-error' : undefined
+                }
+                onChange={(event) => setGoldInput(event.target.value)}
+                onBlur={() => setTouched(true)}
+              />
+            </div>
+
+            <Button
+              type="submit"
+              variant="secondary"
+              disabled={!canSubmit}
+              className="w-full sm:w-auto sm:min-w-[150px] shrink-0"
+            >
+              <LootSackIcon size={16} />
+              Сдать лут
+            </Button>
           </div>
+
+          {validationError ? (
+            <p
+              id="loot-gold-error"
+              className="text-xs font-semibold text-[var(--danger-accent)]"
+            >
+              {validationError}
+            </p>
+          ) : null}
 
           {error ? (
             <Alert
@@ -125,26 +141,15 @@ export const LootForm = memo(function LootForm({
             </Alert>
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              type="submit"
-              variant="secondary"
-              disabled={!canSubmit}
-              className="flex-1 sm:flex-none sm:min-w-[160px]"
+          {submitting ? (
+            <span
+              className="block text-xs font-semibold text-[var(--text-secondary)]"
+              role="status"
+              aria-live="polite"
             >
-              <LootSackIcon size={16} />
-              Сдать лут
-            </Button>
-            {submitting ? (
-              <span
-                className="text-xs font-semibold text-[var(--text-secondary)]"
-                role="status"
-                aria-live="polite"
-              >
-                Зачисление лута…
-              </span>
-            ) : null}
-          </div>
+              Зачисление лута…
+            </span>
+          ) : null}
         </form>
       </CardContent>
     </Card>

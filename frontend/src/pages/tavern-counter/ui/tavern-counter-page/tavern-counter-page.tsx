@@ -293,7 +293,7 @@ export function TavernCounterPage() {
         />
 
         <div className="grid grid-cols-1 min-[960px]:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)] gap-6 items-start">
-          <div className="min-w-0">
+          <div className="min-w-0 flex flex-col gap-5">
             <MenuPanel
               menu={menu}
               status={menuStatus}
@@ -305,6 +305,16 @@ export function TavernCounterPage() {
               disabled={isBusy}
               onSelectItem={selectItem}
               onRetry={handleRefreshMenu}
+            />
+
+            <LootCounterSection
+              selectedHeroId={selectedHeroId}
+              selectedHeroName={selectedHero?.name ?? null}
+              disabled={operationsDisabled}
+              submitting={
+                commandStatus === 'submitting' && commandActiveKind === 'loot'
+              }
+              onSubmit={handleLootSubmit}
             />
           </div>
 
@@ -330,16 +340,6 @@ export function TavernCounterPage() {
                 commandStatus === 'submitting' && commandActiveKind === 'order'
               }
               onSubmit={handleOrderSubmit}
-            />
-
-            <LootCounterSection
-              selectedHeroId={selectedHeroId}
-              selectedHeroName={selectedHero?.name ?? null}
-              disabled={operationsDisabled}
-              submitting={
-                commandStatus === 'submitting' && commandActiveKind === 'loot'
-              }
-              onSubmit={handleLootSubmit}
             />
           </div>
         </div>

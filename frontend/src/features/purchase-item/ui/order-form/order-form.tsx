@@ -107,13 +107,13 @@ export const OrderForm = memo(function OrderForm({
 
   return (
     <Card aria-labelledby="order-heading" aria-busy={submitting}>
-      <CardHeader>
+      <CardHeader className="py-2.5">
         <CardTitle id="order-heading">Прилавок продажи</CardTitle>
       </CardHeader>
 
-      <CardContent>
-        <form className="space-y-4" onSubmit={handleSubmit} noValidate>
-          <div className="flex items-center gap-3 border-2 border-[var(--border-muted)] bg-[var(--bg-surface)] px-3 py-2.5">
+      <CardContent className="py-3.5">
+        <form className="space-y-3" onSubmit={handleSubmit} noValidate>
+          <div className="flex items-center gap-3 border-2 border-[var(--border-muted)] bg-[var(--bg-surface)] px-3 py-2">
             {selectedItem ? (
               <span className="shrink-0 grid place-items-center size-8 bg-[var(--bg-oak)] border border-[var(--border-brass-dark)]">
                 <CategoryIcon category={selectedItem.category} size={18} />
@@ -131,7 +131,7 @@ export const OrderForm = memo(function OrderForm({
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <Label htmlFor="order-quantity">Количество</Label>
             <div className="flex items-stretch gap-2">
               <Button
@@ -187,8 +187,8 @@ export const OrderForm = memo(function OrderForm({
           </div>
 
           {pricePreview ? (
-            <div className="border-2 border-[var(--border-parchment)] bg-[var(--bg-well)] p-3 space-y-2.5 shadow-[inset_0_1px_0_var(--border-highlight-pure)]">
-              <dl className="space-y-1.5 text-xs">
+            <div className="border-2 border-[var(--border-parchment)] bg-[var(--bg-well)] p-2.5 space-y-2 shadow-[inset_0_1px_0_var(--border-highlight-pure)]">
+              <dl className="space-y-1 text-xs">
                 <div className="flex items-baseline justify-between gap-3">
                   <dt className="text-[var(--text-secondary)]">
                     Цена за единицу
