@@ -23,6 +23,23 @@ docker compose up
 
 Переменные окружения, которые при желании можно переопределить через `.env`, перечислены в `.env.example` (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `WEB_PORT`).
 
+## Развёртывание через AI-агента
+
+Если не хочется запускать проект руками — скопируйте промпт ниже и отправьте своему AI-агенту (Cursor, Claude Code, Codex, Antigravity и др.), он сам проверит окружение, поднимет сервисы и пришлёт рабочую ссылку:
+
+```text
+Разверни и запусти проект «У Одноглазого Бехолдера» из репозитория https://github.com/IvanTereshchenkoE/tavern.git (если ты уже внутри клона — используй текущую папку).
+
+1. Проверь окружение:
+   - Если доступен Docker и Docker Compose v2 — подними приложение командой `docker compose up -d --build` (файл `.env` создавать не обязательно, дефолты заданы в `compose.yaml`, порт 8080; если 8080 занят, задай свободный `WEB_PORT`).
+   - Если Docker не установлен, но доступны Java 21, Node 22 LTS и локальный PostgreSQL 16 — создай чистую локальную БД `tavern_local`, собери `backend/` (`./mvnw -DskipTests package`) и `frontend/` (`npm ci && npm run build`), запусти backend на свободном порту (например, 8081) и `vite preview` на порту 8080 с `VITE_API_TARGET=http://127.0.0.1:8081`.
+2. Дождись готовности API (`GET /api/v1/menu` возвращает HTTP 200) и проверь, что `GET /api/v1/adventurers` и `GET /api/v1/menu` отдают демоданные (3 героя и 4 товара со stock > 0).
+3. При необходимости прогони автотесты:
+   - Backend: `(cd backend && ./mvnw verify)`
+   - Frontend: `(cd frontend && npm ci && npm run typecheck && npm test && npm run build)`
+4. В конце выведи рабочую ссылку на веб-интерфейс (по умолчанию http://localhost:8080), статус сервисов и команду для остановки.
+```
+
 ### Адреса приложения
 
 - **Интерфейс трактирщика:** `http://localhost:8080`
